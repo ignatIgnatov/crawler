@@ -1,7 +1,9 @@
 package com.example.Crawler.chitalishta.crawler;
 
 import com.example.Crawler.chitalishta.entity.Chitalishte;
+import com.example.Crawler.chitalishta.entity.InformationCard;
 import com.example.Crawler.chitalishta.map.ChitalishteMapper;
+import com.example.Crawler.chitalishta.map.InformationCardMapper;
 import com.example.Crawler.chitalishta.repository.ChitalishteRepository;
 import com.example.Crawler.chitalishta.repository.InformationCardRepository;
 import com.example.Crawler.chitalishta.service.ExtractChitalishtaDataService;
@@ -10,18 +12,26 @@ import edu.uci.ics.crawler4j.crawler.WebCrawler;
 import edu.uci.ics.crawler4j.parser.HtmlParseData;
 import edu.uci.ics.crawler4j.url.WebURL;
 import java.util.Map;
-import java.util.TreeMap;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.AllArgsConstructor;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
 @AllArgsConstructor
 public class HtmlCrawler extends WebCrawler {
+    protected static final Logger logger = LoggerFactory.getLogger(WebCrawler.class);
 
     private final ChitalishteRepository chitalishteRepository;
     private final InformationCardRepository informationCardRepository;
+    private final InformationCardMapper informationCardMapper;
 
     private final static Pattern EXCLUSIONS
         = Pattern.compile(".*(\\.(css|js|xml|gif|jpg|png|mp3|mp4|zip|gz|pdf))$");
@@ -66,17 +76,43 @@ public class HtmlCrawler extends WebCrawler {
 
                 if (matcher.find()) {
                     //TODO - this should have been filtered by shouldVisit() but while debugging still was showing for invalid URLs
+                    Document doc = Jsoup.parse(html, url);
+                    Elements links = doc.select("a[href^='/community/card/']");
+                    for (Element link : links) {
+                        String cardUrl = link.absUrl("href");
+                        // Make sure to get the absolute URL
+                        this.getMyController().addSeed(cardUrl);
+                    }
+
                     Map<String, String> data = ExtractChitalishtaDataService.extractMainData(html);
                     logger.info("data: " + data);
-
                     Chitalishte newChitalishte = ChitalishteMapper.toEntity(data);
-//                    chitalishteRepository.save(newChitalishte);
+                    saveIfChitalishteNotExist(newChitalishte);
                 } else if (url.startsWith("https://chitalishta.com/community/card/")) {
                     Map<String, String> data = ExtractChitalishtaDataService.extractCardData(html);
-                    Map<String, String> sortedData = new TreeMap<>(data);
                     logger.info("data: " + data);
-                    logger.info("sortedData: " + sortedData);
+                    InformationCard informationCard = informationCardMapper.toEntity(data);
+                    logger.info("information card: " + informationCard);
+                    saveIfInfoCardNotExist(informationCard);
                 }
+            }
+        }
+    }
+
+    private void saveIfChitalishteNotExist(Chitalishte chitalishte) {
+        if(chitalishte.getBulstat() != null) {
+            Optional<Chitalishte> optionalChitalishte = chitalishteRepository.findByBulstat(chitalishte.getBulstat());
+            if(optionalChitalishte.isEmpty()) {
+                chitalishteRepository.save(chitalishte);
+            }
+        }
+    }
+
+    private void saveIfInfoCardNotExist(InformationCard informationCard) {
+        if(informationCard.getBulstat() != null && informationCard.getYear() != 0) {
+            Optional<InformationCard> optionalInformationCard = informationCardRepository.findByBulstatAndYear(informationCard.getBulstat(), informationCard.getYear());
+            if(optionalInformationCard.isEmpty()) {
+                informationCardRepository.save(informationCard);
             }
         }
     }

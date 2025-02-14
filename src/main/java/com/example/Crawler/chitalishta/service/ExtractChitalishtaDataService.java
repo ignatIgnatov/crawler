@@ -85,8 +85,6 @@ public class ExtractChitalishtaDataService {
         // Select all input elements that have a type attribute set to 'text'
         Elements inputs = doc.select("input[type=text], textarea");
 
-        System.out.println("============ start extractCardData ===============");
-        int i = 0;
         for (Element input : inputs) {
             String value = input.val().trim();
             String nameAttribute = input.attr("name");
@@ -95,7 +93,6 @@ public class ExtractChitalishtaDataService {
                 dataMap.put(nameAttribute, value);
             }
         }
-        System.out.println("============ end extractCardData ===============");
         return dataMap;
     }
 

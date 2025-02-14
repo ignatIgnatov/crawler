@@ -11,6 +11,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -20,16 +21,18 @@ public class ChitalishtaController {
     private final HtmlCrawlerFactory htmlCrawlerFactory;
 
     @GetMapping()
-    public String crawSinglePage() throws Exception {
+    public String crawSinglePage(@RequestParam("region-id") Integer regionId) throws Exception {
         String crawlStorageFolder = "/data/crawl/root";
-        int numberOfCrawlers = 2;
-        int maxDepthOfCrawling = 5; // Set the maximum depth of crawling
-        int maxPagesToFetch = 60; // Set the maximum number of pages to fetch
+        int numberOfCrawlers = 8;
+        int maxDepthOfCrawling = 1; // Set the maximum depth of crawling
+        int maxPagesToFetch = 600; // Set the maximum number of pages to fetch
 
         CrawlConfig config = new CrawlConfig();
         config.setCrawlStorageFolder(crawlStorageFolder);
         config.setMaxDepthOfCrawling(maxDepthOfCrawling);
-        config.setMaxPagesToFetch(maxPagesToFetch);
+//        config.setMaxPagesToFetch(maxPagesToFetch);
+        config.setPolitenessDelay(1000);
+        config.setIncludeBinaryContentInCrawling(false);
 
         // Instantiate the controller for this crawl.
         PageFetcher pageFetcher = new PageFetcher(config);
@@ -41,7 +44,9 @@ public class ChitalishtaController {
         // URLs that are fetched and then the crawler starts following links
         // which are found in these pages
 //        String devbgCompaniesSizeParameter = getDevbgCompaniesSizeParameter(companiesSize);//TODO - make it област ИД 1-28
-        controller.addSeed("https://chitalishta.com/regions/list/1/?region_id=2&community_id=&city_id=&bulstat=&reg_num=&name=");
+        for (int i = 0; i <= 0; i+=40) {
+            controller.addSeed("https://chitalishta.com/regions/list/1/&region_id=" + regionId + "&community_id=&city_id=&bulstat=&reg_num=&name=&?region_id=2&&sql_which=" + i);
+        }
 
         // The factory which creates instances of crawlers.
         CrawlController.WebCrawlerFactory<HtmlCrawler> factory = htmlCrawlerFactory::createHtmlCrawler;
@@ -51,14 +56,5 @@ public class ChitalishtaController {
         controller.start(factory, numberOfCrawlers);
 
         return "chitalishta.com crawling finished!";
-    }
-
-    private String getDevbgCompaniesSizeParameter(String companiesSize) {
-        switch (companiesSize) {
-            case "micro": return "1-9";
-            case "small": return "10-30";
-            case "medium": return "31-70";
-            default: return "70";
-        }
     }
 }

@@ -27,17 +27,76 @@ public class InformationCard {
 
     private int year;
 
-    private int libraryActivity;
+    private int totalMembersCount;
 
-    private int nonmaterial;
+    private int membershipApplications;
 
-    private int administrativePositions;
+    private int newMembers;
+
+    private int rejectedMembers;
+
+    private int participationInLiveHumanTreasuresRegional;
+
+    private int participationInLiveHumanTreasuresNational;
+
+    private int workshopsClubsArts;
+
+    private int languageCourses;
+
+    private int kraeznanieClubs;
+
+    private int museumCollections;
+
+    private int folkloreFormations;
+
+    private int theatreFormations;
+
+    private int dancingGroups;
+
+    private int modernBallet;
+
+    private int vocalGroups;
+
+    private int amateurArts;
+
+    private int otherClubs;
+
+    private boolean hasPcAndInternetServices;
+
+    private int participationInEvents;
+
+    private int projectsParticipationLeading;
+
+    private int projectsParticipationPartner;
+
+    private int disabilitiesAndVolunteers;
+
+    private int otherActivities;
+
+    private int subsidiaryCount;
+
+    private int employeesCount;
 
     private int employessWithHigherEducation;
 
-    private int newEmployees;
+    private int employeesSpecialized;
 
+    private int administrativePositions;
 
+    private int supportingEmployees;
 
-    //TODO add more
+    private int participationInTrainings;
+
+    private String sanctionsFor31And33;
+
+    //additional
+    private String bulstat;
+
+    private int regNumber;
+
+    private int townPopulation;
+
+    private int townUsers;
+
+    private int libraryActivity;
 }
