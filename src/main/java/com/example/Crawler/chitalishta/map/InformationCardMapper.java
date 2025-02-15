@@ -19,6 +19,7 @@ public class InformationCardMapper {
 
     public InformationCard toEntity(Map<String, String> map) {
         InformationCard informationCard = new InformationCard();
+        informationCard.setUrl(map.get("url"));
         informationCard.setBulstat(map.get("form[bulstat]"));
         if(map.get("form[bulstat]") != null && !map.get("form[bulstat]").isEmpty()) {
             Optional<Chitalishte> optionalChitalishte = chitalishteRepository.findByBulstat(map.get("form[bulstat]"));
@@ -28,41 +29,40 @@ public class InformationCardMapper {
         }
 
         try{
-            informationCard.setYear(Integer.parseInt(map.get("form[year]")));
-            informationCard.setTownPopulation(Integer.parseInt(map.get("form[teritory][person]")));
-            informationCard.setTownUsers(Integer.parseInt(map.get("form[teritory][users]")));
-            informationCard.setTotalMembersCount(Integer.parseInt(map.get("form[regusers]")));
-            informationCard.setMembershipApplications(Integer.parseInt(map.get("form[regmolba]")));
-            informationCard.setNewMembers(Integer.parseInt(map.get("form[regnew]")));
-            informationCard.setRejectedMembers(Integer.parseInt(map.get("form[regrej]")));
-            informationCard.setLibraryActivity(Integer.parseInt(map.get("form[main][biblioid]")));
-            informationCard.setParticipationInLiveHumanTreasuresRegional(Integer.parseInt(map.get("form[main][treasure][regnum]")));
-            informationCard.setParticipationInLiveHumanTreasuresNational(Integer.parseInt(map.get("form[main][treasure][nacnum]")));
-            informationCard.setWorkshopsClubsArts(Integer.parseInt(map.get("form[main][activities][clubsnum]")));
+            informationCard.setYear(safeParseInt(map.get("form[year]")));
+            informationCard.setTownPopulation(safeParseInt(map.get("form[teritory][person]")));
+            informationCard.setTownUsers(safeParseInt(map.get("form[teritory][users]")));
+            informationCard.setTotalMembersCount(safeParseInt(map.get("form[regusers]")));
+            informationCard.setMembershipApplications(safeParseInt(map.get("form[regmolba]")));
+            informationCard.setNewMembers(safeParseInt(map.get("form[regnew]")));
+            informationCard.setRejectedMembers(safeParseInt(map.get("form[regrej]")));
+            informationCard.setLibraryActivity(safeParseInt(map.get("form[main][biblioid]")));
+            informationCard.setParticipationInLiveHumanTreasuresRegional(safeParseInt(map.get("form[main][treasure][regnum]")));
+            informationCard.setParticipationInLiveHumanTreasuresNational(safeParseInt(map.get("form[main][treasure][nacnum]")));
+            informationCard.setWorkshopsClubsArts(safeParseInt(map.get("form[main][activities][clubsnum]")));
 
-            informationCard.setWorkshopsClubsArts(Integer.parseInt(map.get("")));
-            informationCard.setLanguageCourses(Integer.parseInt(map.get("form[main][activities][langnum]")));
-            informationCard.setKraeznanieClubs(Integer.parseInt(map.get("form[main][activities][krajnum]")));
-            informationCard.setMuseumCollections(Integer.parseInt(map.get("form[main][activities][museumnum]")));
-            informationCard.setFolkloreFormations(Integer.parseInt(map.get("form[main][ltvorch][folknum]")));
-            informationCard.setTheatreFormations(Integer.parseInt(map.get("form[main][ltvorch][theatrenum]")));
-            informationCard.setDancingGroups(Integer.parseInt(map.get("form[main][ltvorch][dancenum]")));
-            informationCard.setModernBallet(Integer.parseInt(map.get("form[main][ltvorch][balleynum]")));
-            informationCard.setVocalGroups(Integer.parseInt(map.get("form[main][ltvorch][vocalnum]")));
-            informationCard.setOtherClubs(Integer.parseInt(map.get("form[main][ltvorch][othernum]")));
-            informationCard.setParticipationInEvents(Integer.parseInt(map.get("form[main][eventsnum]")));
+            informationCard.setLanguageCourses(safeParseInt(map.get("form[main][activities][langnum]")));
+            informationCard.setKraeznanieClubs(safeParseInt(map.get("form[main][activities][krajnum]")));
+            informationCard.setMuseumCollections(safeParseInt(map.get("form[main][activities][museumnum]")));
+            informationCard.setFolkloreFormations(safeParseInt(map.get("form[main][ltvorch][folknum]")));
+            informationCard.setTheatreFormations(safeParseInt(map.get("form[main][ltvorch][theatrenum]")));
+            informationCard.setDancingGroups(safeParseInt(map.get("form[main][ltvorch][dancenum]")));
+            informationCard.setModernBallet(safeParseInt(map.get("form[main][ltvorch][balleynum]")));
+            informationCard.setVocalGroups(safeParseInt(map.get("form[main][ltvorch][vocalnum]")));
+            informationCard.setOtherClubs(safeParseInt(map.get("form[main][ltvorch][othernum]")));
+            informationCard.setParticipationInEvents(safeParseInt(map.get("form[main][eventsnum]")));
 
-            informationCard.setProjectsParticipationLeading(Integer.parseInt(map.get("form[main][newactivities][mainsum]")));
-            informationCard.setProjectsParticipationPartner(Integer.parseInt(map.get("form[main][newactivities][partnersum]")));
-            informationCard.setDisabilitiesAndVolunteers(Integer.parseInt(map.get("form[main][injurysum]")));
-            informationCard.setOtherActivities(Integer.parseInt(map.get("form[main][othersum]")));
-            informationCard.setSubsidiaryCount(Integer.parseInt(map.get("form[org][subspeople]")));
-            informationCard.setEmployeesCount(Integer.parseInt(map.get("form[org][personal][all]")));
-            informationCard.setEmployessWithHigherEducation(Integer.parseInt(map.get("form[org][personal][hi]")));
-            informationCard.setEmployeesSpecialized(Integer.parseInt(map.get("form[org][personal][spec]")));
-            informationCard.setAdministrativePositions(Integer.parseInt(map.get("form[org][personal][adm]")));
-            informationCard.setSupportingEmployees(Integer.parseInt(map.get("form[org][personal][other]")));
-            informationCard.setParticipationInTrainings(Integer.parseInt(map.get("form[org][obuchenienum]")));
+            informationCard.setProjectsParticipationLeading(safeParseInt(map.get("form[main][newactivities][mainsum]")));
+            informationCard.setProjectsParticipationPartner(safeParseInt(map.get("form[main][newactivities][partnersum]")));
+            informationCard.setDisabilitiesAndVolunteers(safeParseInt(map.get("form[main][injurysum]")));
+            informationCard.setOtherActivities(safeParseInt(map.get("form[main][othersum]")));
+            informationCard.setSubsidiaryCount(safeParseInt(map.get("form[org][subspeople]")));
+            informationCard.setEmployeesCount(safeParseInt(map.get("form[org][personal][all]")));
+            informationCard.setEmployessWithHigherEducation(safeParseInt(map.get("form[org][personal][hi]")));
+            informationCard.setEmployeesSpecialized(safeParseInt(map.get("form[org][personal][spec]")));
+            informationCard.setAdministrativePositions(safeParseInt(map.get("form[org][personal][adm]")));
+            informationCard.setSupportingEmployees(safeParseInt(map.get("form[org][personal][other]")));
+            informationCard.setParticipationInTrainings(safeParseInt(map.get("form[org][obuchenienum]")));
             informationCard.setSanctionsFor31And33(map.get("form[org][sanctions]"));
 
             //TODO: hasPcAndInternetServices
@@ -71,5 +71,20 @@ public class InformationCardMapper {
         }
 
         return informationCard;
+    }
+
+    private Integer safeParseInt(String number) {
+        if(isNumeric(number)) {
+            try {
+                return Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isNumeric(String str){
+        return str != null && str.matches("[0-9.]+");
     }
 }

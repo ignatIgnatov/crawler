@@ -84,12 +84,12 @@ public class HtmlCrawler extends WebCrawler {
                         this.getMyController().addSeed(cardUrl);
                     }
 
-                    Map<String, String> data = ExtractChitalishtaDataService.extractMainData(html);
+                    Map<String, String> data = ExtractChitalishtaDataService.extractMainData(html, url);
                     logger.info("data: " + data);
                     Chitalishte newChitalishte = ChitalishteMapper.toEntity(data);
                     saveIfChitalishteNotExist(newChitalishte);
                 } else if (url.startsWith("https://chitalishta.com/community/card/")) {
-                    Map<String, String> data = ExtractChitalishtaDataService.extractCardData(html);
+                    Map<String, String> data = ExtractChitalishtaDataService.extractCardData(html, url);
                     logger.info("data: " + data);
                     InformationCard informationCard = informationCardMapper.toEntity(data);
                     logger.info("information card: " + informationCard);

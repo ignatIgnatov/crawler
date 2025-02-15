@@ -25,78 +25,80 @@ public class InformationCard {
     @JoinColumn(name = "chitalishte_id", nullable = false)
     private Chitalishte chitalishte;
 
-    private int year;
+    private String url;
 
-    private int totalMembersCount;
+    private Integer year;
 
-    private int membershipApplications;
+    private Integer totalMembersCount;
 
-    private int newMembers;
+    private Integer membershipApplications;
 
-    private int rejectedMembers;
+    private Integer newMembers;
 
-    private int participationInLiveHumanTreasuresRegional;
+    private Integer rejectedMembers;
 
-    private int participationInLiveHumanTreasuresNational;
+    private Integer participationInLiveHumanTreasuresRegional;
 
-    private int workshopsClubsArts;
+    private Integer participationInLiveHumanTreasuresNational;
 
-    private int languageCourses;
+    private Integer workshopsClubsArts;
 
-    private int kraeznanieClubs;
+    private Integer languageCourses;
 
-    private int museumCollections;
+    private Integer kraeznanieClubs;
 
-    private int folkloreFormations;
+    private Integer museumCollections;
 
-    private int theatreFormations;
+    private Integer folkloreFormations;
 
-    private int dancingGroups;
+    private Integer theatreFormations;
 
-    private int modernBallet;
+    private Integer dancingGroups;
 
-    private int vocalGroups;
+    private Integer modernBallet;
 
-    private int amateurArts;
+    private Integer vocalGroups;
 
-    private int otherClubs;
+    private Integer amateurArts;
+
+    private Integer otherClubs;
 
     private boolean hasPcAndInternetServices;
 
-    private int participationInEvents;
+    private Integer participationInEvents;
 
-    private int projectsParticipationLeading;
+    private Integer projectsParticipationLeading;
 
-    private int projectsParticipationPartner;
+    private Integer projectsParticipationPartner;
 
-    private int disabilitiesAndVolunteers;
+    private Integer disabilitiesAndVolunteers;
 
-    private int otherActivities;
+    private Integer otherActivities;
 
-    private int subsidiaryCount;
+    private Integer subsidiaryCount;
 
-    private int employeesCount;
+    private Integer employeesCount;
 
-    private int employessWithHigherEducation;
+    private Integer employessWithHigherEducation;
 
-    private int employeesSpecialized;
+    private Integer employeesSpecialized;
 
-    private int administrativePositions;
+    private Integer administrativePositions;
 
-    private int supportingEmployees;
+    private Integer supportingEmployees;
 
-    private int participationInTrainings;
+    private Integer participationInTrainings;
 
     private String sanctionsFor31And33;
 
     //additional
     private String bulstat;
 
-    private int regNumber;
+    private Integer regNumber;
 
-    private int townPopulation;
+    private Integer townPopulation;
 
-    private int townUsers;
+    private Integer townUsers;
 
-    private int libraryActivity;
+    private Integer libraryActivity;
 }
