@@ -41,11 +41,19 @@ public class InformationCard {
 
     private Integer participationInLiveHumanTreasuresNational;
 
+    private String workshopsClubsArtsText;
+
     private Integer workshopsClubsArts;
+
+    private String languageCoursesText;
 
     private Integer languageCourses;
 
+    private String kraeznanieClubsText;
+
     private Integer kraeznanieClubs;
+
+    private String museumCollectionsText;
 
     private Integer museumCollections;
 
@@ -75,11 +83,11 @@ public class InformationCard {
 
     private Integer otherActivities;
 
-    private Integer subsidiaryCount;
+    private Double subsidiaryCount;
 
-    private Integer employeesCount;
+    private Double employeesCount;
 
-    private Integer employessWithHigherEducation;
+    private Integer employeesWithHigherEducation;
 
     private Integer employeesSpecialized;
 

@@ -39,26 +39,33 @@ public class InformationCardMapper {
             informationCard.setLibraryActivity(safeParseInt(map.get("form[main][biblioid]")));
             informationCard.setParticipationInLiveHumanTreasuresRegional(safeParseInt(map.get("form[main][treasure][regnum]")));
             informationCard.setParticipationInLiveHumanTreasuresNational(safeParseInt(map.get("form[main][treasure][nacnum]")));
+            //Образователни дейности
             informationCard.setWorkshopsClubsArts(safeParseInt(map.get("form[main][activities][clubsnum]")));
-
+            informationCard.setWorkshopsClubsArtsText(map.get("form[main][activities][clubs]"));
             informationCard.setLanguageCourses(safeParseInt(map.get("form[main][activities][langnum]")));
+            informationCard.setLanguageCoursesText(map.get("form[main][activities][lang]"));
             informationCard.setKraeznanieClubs(safeParseInt(map.get("form[main][activities][krajnum]")));
+            informationCard.setKraeznanieClubsText(map.get("form[main][activities][kraj]"));
             informationCard.setMuseumCollections(safeParseInt(map.get("form[main][activities][museumnum]")));
+            informationCard.setMuseumCollectionsText(map.get("form[main][activities][museum]"));
+
+            //Любителско творчество
             informationCard.setFolkloreFormations(safeParseInt(map.get("form[main][ltvorch][folknum]")));
             informationCard.setTheatreFormations(safeParseInt(map.get("form[main][ltvorch][theatrenum]")));
             informationCard.setDancingGroups(safeParseInt(map.get("form[main][ltvorch][dancenum]")));
             informationCard.setModernBallet(safeParseInt(map.get("form[main][ltvorch][balleynum]")));
             informationCard.setVocalGroups(safeParseInt(map.get("form[main][ltvorch][vocalnum]")));
             informationCard.setOtherClubs(safeParseInt(map.get("form[main][ltvorch][othernum]")));
-            informationCard.setParticipationInEvents(safeParseInt(map.get("form[main][eventsnum]")));
 
+            informationCard.setParticipationInEvents(safeParseInt(map.get("form[main][eventsnum]")));
             informationCard.setProjectsParticipationLeading(safeParseInt(map.get("form[main][newactivities][mainsum]")));
             informationCard.setProjectsParticipationPartner(safeParseInt(map.get("form[main][newactivities][partnersum]")));
             informationCard.setDisabilitiesAndVolunteers(safeParseInt(map.get("form[main][injurysum]")));
             informationCard.setOtherActivities(safeParseInt(map.get("form[main][othersum]")));
-            informationCard.setSubsidiaryCount(safeParseInt(map.get("form[org][subspeople]")));
-            informationCard.setEmployeesCount(safeParseInt(map.get("form[org][personal][all]")));
-            informationCard.setEmployessWithHigherEducation(safeParseInt(map.get("form[org][personal][hi]")));
+
+            informationCard.setSubsidiaryCount(safeParseDouble(map.get("form[org][subspeople]")));
+            informationCard.setEmployeesCount(safeParseDouble(map.get("form[org][personal][all]")));
+            informationCard.setEmployeesWithHigherEducation(safeParseInt(map.get("form[org][personal][hi]")));
             informationCard.setEmployeesSpecialized(safeParseInt(map.get("form[org][personal][spec]")));
             informationCard.setAdministrativePositions(safeParseInt(map.get("form[org][personal][adm]")));
             informationCard.setSupportingEmployees(safeParseInt(map.get("form[org][personal][other]")));
@@ -77,6 +84,18 @@ public class InformationCardMapper {
         if(isNumeric(number)) {
             try {
                 return Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private Double safeParseDouble(String number) {
+        number = number.replace(',', '.');
+        if(isNumeric(number)) {
+            try {
+                return Double.parseDouble(number);
             } catch (NumberFormatException e) {
                 return null;
             }

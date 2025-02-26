@@ -44,7 +44,7 @@ public class ChitalishtaController {
         // URLs that are fetched and then the crawler starts following links
         // which are found in these pages
 //        String devbgCompaniesSizeParameter = getDevbgCompaniesSizeParameter(companiesSize);//TODO - make it област ИД 1-28
-        for (int i = 0; i <= 0; i+=40) {
+        for (int i = 0; i <= 200; i+=40) {
             controller.addSeed("https://chitalishta.com/regions/list/1/&region_id=" + regionId + "&community_id=&city_id=&bulstat=&reg_num=&name=&?region_id=2&&sql_which=" + i);
         }
 
