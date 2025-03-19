@@ -31,11 +31,9 @@ public class LibraryInformationCard {
 
     private Integer townPopulation;
 
-    private Integer townUsers;
-
-    private Integer townUsersUnder14;
-
     private Integer totalMembersCount;
+
+    private Integer membersUnder14;
 
     private Integer libraryUnits;
 
@@ -57,13 +55,13 @@ public class LibraryInformationCard {
 
     private Integer computerAccessForUsers;
 
-    private Integer compuserAccessForLibrarians;
+    private Integer computerAccessForLibrarians;
 
     private Integer participationsInRegionalProjects;
 
-    private Integer participationsInNationalEvents;
+    private Integer participationsInNationalProjects;
 
-    private Integer participationsInInternationalEvents;
+    private Integer participationsInInternationalProjects;
 
     private Integer employeesCount;
 

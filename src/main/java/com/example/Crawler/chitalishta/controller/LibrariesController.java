@@ -41,8 +41,10 @@ public class LibrariesController {
         // For each crawl, you need to add some seed urls. These are the first
         // URLs that are fetched and then the crawler starts following links
         // which are found in these pages
-//        String devbgCompaniesSizeParameter = getDevbgCompaniesSizeParameter(companiesSize);//TODO - make it област ИД 1-28
-        controller.addSeed("https://bibliobg.com/regions");
+        for (int i = 200; i <= 2400; i+=200) {
+            controller.addSeed("https://bibliobg.com/index.php?&act=regions&do=list&&sql_which=" + i);
+        }
+
 
         // The factory which creates instances of crawlers.
         CrawlController.WebCrawlerFactory<LibrariesHtmlCrawler> factory = librariesHtmlCrawlerFactory::createLibraryHtmlCrawler;

@@ -2,7 +2,9 @@ package com.example.Crawler.chitalishta.crawler;
 
 import com.example.Crawler.chitalishta.entity.Chitalishte;
 import com.example.Crawler.chitalishta.entity.Library;
+import com.example.Crawler.chitalishta.entity.LibraryInformationCard;
 import com.example.Crawler.chitalishta.map.ChitalishteMapper;
+import com.example.Crawler.chitalishta.map.LibraryInformationCardMapper;
 import com.example.Crawler.chitalishta.map.LibraryMapper;
 import com.example.Crawler.chitalishta.repository.LibraryInformationCardRepository;
 import com.example.Crawler.chitalishta.repository.LibraryRepository;
@@ -32,7 +34,7 @@ public class LibrariesHtmlCrawler extends WebCrawler {
 
     private final LibraryRepository libraryRepository;
     private final LibraryInformationCardRepository libraryInformationCardRepository;
-//    private final InformationCardMapper informationCardMapper;
+    private final LibraryInformationCardMapper libraryInformationCardMapper;
 
     private final static Pattern EXCLUSIONS
         = Pattern.compile(".*(\\.(css|js|xml|gif|jpg|png|mp3|mp4|zip|gz|pdf))$");
@@ -93,9 +95,9 @@ public class LibrariesHtmlCrawler extends WebCrawler {
                 } else if (url.startsWith("https://bibliobg.com/community/card/")) {
                     Map<String, String> data = ExtractLibraryDataService.extractCardData(html, url);
                     logger.info("data: " + data);
-//                    InformationCard informationCard = informationCardMapper.toEntity(data);
-//                    logger.info("information card: " + informationCard);
-//                    saveIfInfoCardNotExist(informationCard);
+                    LibraryInformationCard libraryInformationCard = libraryInformationCardMapper.toEntity(data);
+                    logger.info("library information card: " + libraryInformationCard);
+                    saveIfInfoCardNotExist(libraryInformationCard);
                 }
             }
         }
@@ -110,12 +112,12 @@ public class LibrariesHtmlCrawler extends WebCrawler {
         }
     }
 //
-//    private void saveIfInfoCardNotExist(InformationCard informationCard) {
-//        if(informationCard.getBulstat() != null && informationCard.getYear() != 0) {
-//            Optional<InformationCard> optionalInformationCard = informationCardRepository.findByBulstatAndYear(informationCard.getBulstat(), informationCard.getYear());
-//            if(optionalInformationCard.isEmpty()) {
-//                informationCardRepository.save(informationCard);
-//            }
-//        }
-//    }
+    private void saveIfInfoCardNotExist(LibraryInformationCard informationCard) {
+        if(informationCard.getBulstat() != null && informationCard.getYear() != 0) {
+            Optional<LibraryInformationCard> optionalInformationCard = libraryInformationCardRepository.findByBulstatAndYear(informationCard.getBulstat(), informationCard.getYear());
+            if(optionalInformationCard.isEmpty()) {
+                libraryInformationCardRepository.save(informationCard);
+            }
+        }
+    }
 }
