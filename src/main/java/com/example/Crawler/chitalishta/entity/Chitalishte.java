@@ -1,5 +1,6 @@
 package com.example.Crawler.chitalishta.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,6 +26,7 @@ public class Chitalishte {
 
     private String status; //Действащо/Закрито
 
+    @Column(unique = true)
     private String bulstat;
 
     private String chairman;

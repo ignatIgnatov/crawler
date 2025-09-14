@@ -23,12 +23,10 @@ public class LibrariesController {
         String crawlStorageFolder = "/data/crawl/root";
         int numberOfCrawlers = 8;
         int maxDepthOfCrawling = 1; // Set the maximum depth of crawling
-        int maxPagesToFetch = 600; // Set the maximum number of pages to fetch
 
         CrawlConfig config = new CrawlConfig();
         config.setCrawlStorageFolder(crawlStorageFolder);
         config.setMaxDepthOfCrawling(maxDepthOfCrawling);
-//        config.setMaxPagesToFetch(maxPagesToFetch);
         config.setPolitenessDelay(1000);
         config.setIncludeBinaryContentInCrawling(false);
 

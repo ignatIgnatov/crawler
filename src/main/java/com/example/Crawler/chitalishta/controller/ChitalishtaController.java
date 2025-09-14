@@ -9,7 +9,6 @@ import edu.uci.ics.crawler4j.robotstxt.RobotstxtConfig;
 import edu.uci.ics.crawler4j.robotstxt.RobotstxtServer;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,16 +20,14 @@ public class ChitalishtaController {
     private final HtmlCrawlerFactory htmlCrawlerFactory;
 
     @GetMapping()
-    public String crawSinglePage(@RequestParam("region-id") Integer regionId) throws Exception {
+    public String crawSinglePage() throws Exception {
         String crawlStorageFolder = "/data/crawl/root";
         int numberOfCrawlers = 8;
         int maxDepthOfCrawling = 1; // Set the maximum depth of crawling
-        int maxPagesToFetch = 600; // Set the maximum number of pages to fetch
 
         CrawlConfig config = new CrawlConfig();
         config.setCrawlStorageFolder(crawlStorageFolder);
         config.setMaxDepthOfCrawling(maxDepthOfCrawling);
-//        config.setMaxPagesToFetch(maxPagesToFetch);
         config.setPolitenessDelay(1000);
         config.setIncludeBinaryContentInCrawling(false);
 
@@ -43,9 +40,19 @@ public class ChitalishtaController {
         // For each crawl, you need to add some seed urls. These are the first
         // URLs that are fetched and then the crawler starts following links
         // which are found in these pages
-        for (int i = 0; i <= 200; i+=40) {
-            controller.addSeed("https://chitalishta.com/regions/list/1/&region_id=" + regionId + "&community_id=&city_id=&bulstat=&reg_num=&name=&?region_id=2&&sql_which=" + i);
+        //TODO int a = 28 - for all regions
+//        controller.addSeed("https://chitalishta.com/community/3430/3422");
+//        controller.addSeed("https://chitalishta.com/community/3300/3300");
+//        controller.addSeed("https://chitalishta.com/community/2623/2938");
+//        controller.addSeed("https://chitalishta.com/community/2469/2767");
+//        controller.addSeed("https://chitalishta.com/community/709/769");
+
+        for (int a = 1; a <= 28; a++) {
+            for (int i = 0; i <= 200; i+=40) {
+                controller.addSeed("https://chitalishta.com/regions/list/1/&region_id=" + a + "&community_id=&city_id=&bulstat=&reg_num=&name=&?region_id=2&&sql_which=" + i);
+            }
         }
+
 
         // The factory which creates instances of crawlers.
         CrawlController.WebCrawlerFactory<HtmlCrawler> factory = htmlCrawlerFactory::createHtmlCrawler;

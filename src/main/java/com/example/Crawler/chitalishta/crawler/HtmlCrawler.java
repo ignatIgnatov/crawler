@@ -74,7 +74,7 @@ public class HtmlCrawler extends WebCrawler {
                 HtmlParseData htmlParseData = (HtmlParseData) page.getParseData();
                 String html = htmlParseData.getHtml();
 
-                if (matcher.find()) {
+                if (matcher.matches()) {
                     //TODO - this should have been filtered by shouldVisit() but while debugging still was showing for invalid URLs
                     Document doc = Jsoup.parse(html, url);
                     Elements links = doc.select("a[href^='/community/card/']");
@@ -87,7 +87,7 @@ public class HtmlCrawler extends WebCrawler {
                     Map<String, String> data = ExtractChitalishtaDataService.extractMainData(html, url);
                     logger.info("data: " + data);
                     Chitalishte newChitalishte = ChitalishteMapper.toEntity(data);
-                    saveIfChitalishteNotExist(newChitalishte);
+                    saveWithUniqueBulstat(newChitalishte);
                 } else if (url.startsWith("https://chitalishta.com/community/card/")) {
                     Map<String, String> data = ExtractChitalishtaDataService.extractCardData(html, url);
                     logger.info("data: " + data);
@@ -99,12 +99,26 @@ public class HtmlCrawler extends WebCrawler {
         }
     }
 
-    private void saveIfChitalishteNotExist(Chitalishte chitalishte) {
-        if(chitalishte.getBulstat() != null) {
+    private void saveWithUniqueBulstat(Chitalishte chitalishte) {
+        boolean shouldSaveInDb = true;
+        if(chitalishte.getBulstat() != null && !chitalishte.getBulstat().isEmpty()) {
             Optional<Chitalishte> optionalChitalishte = chitalishteRepository.findByBulstat(chitalishte.getBulstat());
-            if(optionalChitalishte.isEmpty()) {
-                chitalishteRepository.save(chitalishte);
+            if(!optionalChitalishte.isEmpty()) {
+                Optional<Chitalishte> chitalishteByUrl = chitalishteRepository.findByChitalishtaUrl(chitalishte.getChitalishtaUrl());
+                if(chitalishteByUrl.isEmpty()) {
+                    //This chitalishte is not in our DB and there is bulstat duplication chitalishta.com
+                    chitalishte.setBulstat(chitalishte.getBulstat() + "(1)");
+                } else {
+                    //We already have this record for chitalishte in our DB (probably we are running the crawling again)
+                    shouldSaveInDb = false;
+                }
             }
+        } else {
+            chitalishte.setBulstat("липсващ-" + chitalishte.getRegistrationNumber());
+        }
+
+        if(shouldSaveInDb) {
+            chitalishteRepository.save(chitalishte);
         }
     }
 
