@@ -72,6 +72,8 @@ public class InformationCardMapper {
             informationCard.setParticipationInTrainings(safeParseInt(map.get("form[org][obuchenienum]")));
             informationCard.setSanctionsFor31And33(map.get("form[org][sanctions]"));
 
+            informationCard.setEmail(map.get("form[email]"));
+            informationCard.setWebpage(map.get("form[webpage]"));
             //TODO: hasPcAndInternetServices
         } catch (NumberFormatException e) {
             logger.error("NumberFormatException" + e);

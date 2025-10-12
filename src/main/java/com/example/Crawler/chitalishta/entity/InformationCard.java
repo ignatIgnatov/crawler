@@ -109,4 +109,8 @@ public class InformationCard {
     private Integer townUsers;
 
     private Integer libraryActivity;
+
+    private String email;
+
+    private String webpage;
 }
